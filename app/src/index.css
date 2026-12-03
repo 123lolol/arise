@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --c-abyss: #060911;
+    --c-chamber: #0c1220;
+    --c-trench: #111a2e;
+    --c-hairline: #1a2640;
+    --c-ice: #38bdf8;
+    --c-aurum: #f59e0b;
+    --c-crimson: #f43f5e;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--c-abyss);
+    background-image:
+      radial-gradient(900px 420px at 82% -8%, rgba(56, 189, 248, 0.09), transparent 65%),
+      linear-gradient(180deg, #060911 0%, #070b15 100%);
+    min-height: 100vh;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.75);
+    outline-offset: 2px;
+  }
+}
+
+/* Quiet structural surface — used for standard panels */
+.chamber-surface {
+  background-color: var(--c-chamber);
+  border: 1px solid var(--c-hairline);
+}
+
+/* Illuminated focal stage — reserved for the single hero element on a view */
+.focal-stage {
+  position: relative;
+  background: linear-gradient(165deg, #0f192d 0%, #0a101d 100%);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 18px 40px -20px rgba(0, 0, 0, 0.85),
+    0 0 32px -14px rgba(56, 189, 248, 0.28);
+}
+
+/* Angled osu!-style beatmap card notch */
+.beatmap-slot {
+  background-color: var(--c-trench);
+  border: 1px solid var(--c-hairline);
+  border-left-width: 3px;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.beatmap-slot:hover {
+  background-color: #152038;
+}
+
+/* Striped break pattern for timeline */
+.break-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.28),
+    rgba(245, 158, 11, 0.28) 5px,
+    rgba(245, 158, 11, 0.08) 5px,
+    rgba(245, 158, 11, 0.08) 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #060911;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2d4a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4672;
+}
